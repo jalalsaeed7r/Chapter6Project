@@ -1,20 +1,66 @@
-// Chapter6Project.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
 #include <iostream>
+#include <iomanip>
+using namespace std;
 
-int main()
-{
-    std::cout << "Hello World!\n";
+void getLength_Width(double& length, double& width) {
+    cout << "Enter rectangle length (> 0): ";
+    cin >> length;
+    while (!cin || length <= 0) {
+        cin.clear();
+        cin.ignore(1000, '\n');
+        cout << "Invalid. Enter length (> 0): ";
+        cin >> length;
+    }
+
+    cout << "Enter rectangle width (> 0): ";
+    cin >> width;
+    while (!cin || width <= 0) {
+        cin.clear();
+        cin.ignore(1000, '\n');
+        cout << "Invalid. Enter width (> 0): ";
+        cin >> width;
+    }
 }
 
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
+double calcPerimeter(double length, double width) {
+    return 2.0 * (length + width);
+}
 
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
+double calcArea(double length, double width) {
+    return length * width;
+}
+
+void displayProperties(double perimeter, double area) {
+    cout << fixed << setprecision(2);
+    cout << "Perimeter: " << perimeter << "\n";
+    cout << "Area: " << area << "\n";
+}
+
+int main() {
+    cout << "Rectangle Properties\n";
+    cout << "--------------------\n";
+
+    char again = 'Y';
+    while (again == 'Y' || again == 'y') {
+        double length = 0, width = 0;
+        getLength_Width(length, width);
+
+        double perimeter = calcPerimeter(length, width);
+        double area = calcArea(length, width);
+
+        displayProperties(perimeter, area);
+
+        cout << "\nDo you want to process another rectangle? (Y/N): ";
+        cin >> again;
+        while (!cin || (again != 'Y' && again != 'y' && again != 'N' && again != 'n')) {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "Please enter Y or N: ";
+            cin >> again;
+        }
+        cout << "\n";
+    }
+
+    cout << "Done.\n";
+    return 0;
+}
