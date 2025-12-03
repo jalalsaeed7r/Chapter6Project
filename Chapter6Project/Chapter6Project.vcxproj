@@ -24,7 +24,7 @@
     <ProjectGuid>{0f1f6cfa-403b-451d-918d-dda9404f0391}</ProjectGuid>
     <RootNamespace>Chapter6Project</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
-    <ProjectName>RectangleProperties</ProjectName>
+    <ProjectName>Chapter6Project</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
