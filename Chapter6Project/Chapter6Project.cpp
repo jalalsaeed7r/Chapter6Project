@@ -1,20 +1,55 @@
-// Chapter6Project.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
 #include <iostream>
+#include <iomanip>
+#include <limits>
+using namespace std;
 
-int main()
-{
-    std::cout << "Hello World!\n";
+double getScore() {
+    double s;
+    cout << "Enter judge score (0 to 10): ";
+    cin >> s;
+    while (!cin || s < 0.0 || s > 10.0) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid. Enter score (0 to 10): ";
+        cin >> s;
+    }
+    return s;
 }
 
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
+bool isLower(double a, double b) {
+    return a <= b;
+}
 
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
+bool isHigher(double a, double b) {
+    return a >= b;
+}
+
+double calcAverage(double total, double minScore, double maxScore) {
+    return (total - minScore - maxScore) / 3.0;
+}
+
+int main() {
+    cout << "Star Search\n";
+    cout << "-----------\n";
+
+    // First judge
+    double s = getScore();
+    double total = s;
+    double minScore = s;
+    double maxScore = s;
+
+    // Remaining 4 judges
+    for (int i = 0; i < 4; ++i) {
+        s = getScore();
+        total += s;
+        if (isLower(s, minScore)) minScore = s;
+        if (isHigher(s, maxScore)) maxScore = s;
+    }
+
+    double average = calcAverage(total, minScore, maxScore);
+
+    cout << fixed << setprecision(2);
+    cout << "Final average (middle three scores): " << average << "\n";
+
+    return 0;
+}
