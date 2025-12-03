@@ -1,20 +1,47 @@
-// Chapter6Project.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
 #include <iostream>
+#include <string>
+#include <limits>
+using namespace std;
 
-int main()
-{
-    std::cout << "Hello World!\n";
+void getRegInfo(string& name, int& accidents) {
+    cout << "Enter region name (e.g., north/south/east/west/central): ";
+    cin >> name;
+    cout << "Enter number of accidents last year (>= 0): ";
+    cin >> accidents;
+    while (!cin || accidents < 0) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid. Enter accidents (>= 0): ";
+        cin >> accidents;
+    }
 }
 
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
+bool isLower(int a, int b) {
+    return a <= b;
+}
 
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
+void showLowest(const string& lowestName, int lowestAccidents) {
+    cout << "Safest region: " << lowestName
+        << " with " << lowestAccidents << " accidents.\n";
+}
+
+int main() {
+    cout << "Safest Driving Area\n";
+    cout << "-------------------\n";
+
+    string name, lowestName;
+    int accidents = 0, lowestAccidents = 0;
+
+    getRegInfo(lowestName, lowestAccidents);
+
+    for (int i = 0; i < 4; ++i) {
+        getRegInfo(name, accidents);
+        if (isLower(accidents, lowestAccidents)) {
+            lowestAccidents = accidents;
+            lowestName = name;
+        }
+    }
+
+    showLowest(lowestName, lowestAccidents);
+    return 0;
+}
